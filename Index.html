@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Moje Notatki</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    .wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    .block {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+    .block h2 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      padding: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    .info {
+      font-size: 12px;
+      color: #777;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Moje Notatki</h1>
+    <div class="subtitle">Prywatna strona z przypomnieniami i pomysłami</div>
+
+    <div class="block">
+      <h2>✅ Dzisiejsze zadania</h2>
+      <textarea id="tasks" placeholder="- Zadanie 1
+- Zadanie 2
+- Zadanie 3"></textarea>
+      <div class="info">Zmiany zapisują się automatycznie w tej przeglądarce.</div>
+    </div>
+
+    <div class="block">
+      <h2>🧠 Pomysły / notatki</h2>
+      <textarea id="notes" placeholder="Zapisz swoje pomysły, notatki, przemyślenia..."></textarea>
+      <div class="info">Tylko dla Ciebie – dane siedzą w Twojej przeglądarce.</div>
+    </div>
+
+    <div class="block">
+      <h2>💰 Biznes / cele</h2>
+      <textarea id="goals" placeholder="- Cel na ten miesiąc
+- Cel finansowy
+- Kolejny krok"></textarea>
+      <div class="info">Możesz zmienić tytuły sekcji w kodzie strony.</div>
+    </div>
+  </div>
+
+  <script>
+    function save(id) {
+      const value = document.getElementById(id).value;
+      localStorage.setItem("notatki_" + id, value);
+    }
+    function load(id) {
+      const saved = localStorage.getItem("notatki_" + id);
+      if (saved !== null) {
+        document.getElementById(id).value = saved;
+      }
+    }
+    ["tasks","notes","goals"].forEach(id => {
+      load(id);
+      document.getElementById(id).addEventListener("input", () => save(id));
+    });
+  </script>
+</body>
+</html>
